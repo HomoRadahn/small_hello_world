@@ -3,7 +3,10 @@
 
 use core::panic::PanicInfo;
 
-use windows_sys::Win32::System::{Console::{GetStdHandle, STD_OUTPUT_HANDLE, WriteConsoleA}, Threading::ExitProcess};
+use windows_sys::Win32::System::{
+    Console::{GetStdHandle, STD_OUTPUT_HANDLE, WriteConsoleA},
+    Threading::ExitProcess,
+};
 
 #[panic_handler]
 fn panic(_: &PanicInfo) -> ! {
@@ -22,7 +25,7 @@ pub extern "system" fn mainCRTStartup() -> ! {
             msg.as_ptr(),
             11,
             core::ptr::null_mut(),
-            core::ptr::null_mut()
+            core::ptr::null_mut(),
         );
 
         ExitProcess(0)
